@@ -1406,3 +1406,19 @@ input, textarea, select { font: inherit; }
 @media (max-width: 480px) {
   .section-title { font-size: 1.6rem; }
 }
+
+
+/* ── Encart Noël : cartes cadeaux ─────────────────── */
+.noel-gift[hidden]{display:none!important}
+.noel-gift{background:var(--color-bg-section);padding-block:var(--space-xl)}
+.noel-gift-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-lg);align-items:center}
+.noel-gift-media img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 40px rgba(47,47,44,.12)}
+.noel-gift-text{min-width:0}
+.noel-gift-text .section-title{margin-top:.4rem}
+.noel-gift-lead{font-size:1.05rem;line-height:1.6;margin:.8rem 0 1.2rem}
+.noel-gift-list{list-style:none;margin:0 0 1.2rem;padding:0;border-top:1px solid var(--color-border)}
+.noel-gift-list li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--color-border);font-size:1rem}
+.noel-gift-list strong{color:var(--color-olive);font-weight:500;white-space:nowrap}
+.noel-gift-note{font-size:.92rem;line-height:1.6;color:var(--color-text-light);margin:0 0 .4rem}
+.noel-gift-en{font-size:.85rem;font-style:italic;color:var(--color-text-light);margin:0 0 1.5rem}
+@media (max-width:860px){.noel-gift-grid{grid-template-columns:1fr}.noel-gift{padding-block:var(--space-lg)}}

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209" />
+  <link rel="stylesheet" href="styles.css?v=20261209b" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <!-- bsport widget CDN loader -->
   <script id="insert-bsport-widget-cdn">!function(b,s,p){typeof window.BsportWidget==="undefined"&&!document.getElementById("bsport-widget-cdn")&&!function(){m=b.createElement(s),m.id="bsport-widget-cdn",m.src=p,b.getElementsByTagName("head")[0].appendChild(m)}()}(document,"script","https://cdn.bsport.io/scripts/widget.js")</script>
@@ -110,6 +110,38 @@
         </svg>
       </a>
     </section>
+
+    <!-- ═══════════════════════════════════════════
+         ENCART NOËL — CARTES CADEAUX (visible du 11 au 25 déc. 2026, ?noel=1 pour l'aperçu)
+    ═══════════════════════════════════════════ -->
+    <section class="noel-gift" id="offrir-noel" aria-labelledby="noel-gift-heading" hidden>
+      <div class="container noel-gift-grid">
+        <div class="noel-gift-media">
+          <img src="images/NEO_Cartes_Cadeaux_Noel.jpg" alt="Le studio NEO décoré pour Noël, guirlande lumineuse autour du logo" loading="lazy" />
+        </div>
+        <div class="noel-gift-text">
+          <span class="section-eyebrow">Cartes cadeaux de Noël</span>
+          <h2 class="section-title" id="noel-gift-heading">Offrez NEO à Noël</h2>
+          <p class="noel-gift-lead">Des séances de Pilates Reformer à glisser sous le sapin.</p>
+          <ul class="noel-gift-list">
+            <li><span>3 séances</span><strong>135 CHF</strong></li>
+            <li><span>5 séances</span><strong>215 CHF</strong></li>
+            <li><span>Le montant de votre choix</span><strong>libre</strong></li>
+          </ul>
+          <p class="noel-gift-note">Ajoutez un petit mot : la carte est envoyée par e-mail le jour et à l'heure de votre choix, ou à imprimer pour l'offrir en main propre.</p>
+          <p class="noel-gift-en">Give the gift of Pilates this Christmas: 3 or 5 classes, or any amount you like.</p>
+          <a href="https://backoffice.bsport.io/m/N%C3%A9o%20pilates%20reformer%20studio/5781/giftcard/?tabSelected=8&index=8" target="_blank" rel="noopener" class="btn btn--primary">Offrir une carte cadeau</a>
+        </div>
+      </div>
+    </section>
+    <script>
+      (function(){
+        var s=document.getElementById('offrir-noel');if(!s)return;
+        var now=Date.now(),from=Date.parse('2026-12-11T09:00:00+01:00'),to=Date.parse('2026-12-26T00:00:00+01:00');
+        var preview=/[?&]noel=1\b/.test(location.search);
+        if(preview||(now>=from&&now<to))s.hidden=false;
+      })();
+    </script>
 
     <!-- ═══════════════════════════════════════════
          SECTION PILIERS
