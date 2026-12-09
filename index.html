@@ -29,7 +29,7 @@
   <script id="bsport-widget-mount">function MountBsportWidget(config,repeat=1){if(repeat>50){return}if(!window.BsportWidget){return setTimeout(()=>{MountBsportWidget(config,repeat+1)},100*repeat||1)}BsportWidget.mount(config)}</script>
   <script>
     /* Noël 2026 : actif du 11 déc. 9h au 26 déc. 0h (heure suisse) ; ?noel=1 pour l'aperçu */
-    (function(){var n=Date.now(),a=Date.parse('2026-12-11T09:00:00+01:00'),b=Date.parse('2026-12-26T00:00:00+01:00');
+    (function(){var n=Date.now(),a=Date.parse('2026-12-09T00:00:00+01:00'),b=Date.parse('2026-12-26T00:00:00+01:00');
       if(window.NEO_NOEL_FORCE||/[?&]noel=1\b/.test(location.search)||(n>=a&&n<b))document.documentElement.classList.add('noel-on');})();
   </script>
 </head>
