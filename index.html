@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209d" />
+  <link rel="stylesheet" href="styles.css?v=20261209e" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <!-- bsport widget CDN loader -->
   <script id="insert-bsport-widget-cdn">!function(b,s,p){typeof window.BsportWidget==="undefined"&&!document.getElementById("bsport-widget-cdn")&&!function(){m=b.createElement(s),m.id="bsport-widget-cdn",m.src=p,b.getElementsByTagName("head")[0].appendChild(m)}()}(document,"script","https://cdn.bsport.io/scripts/widget.js")</script>
@@ -96,7 +96,6 @@
         />
         <div class="hero-overlay"></div>
         <canvas class="noel-sparkles" aria-hidden="true"></canvas>
-        <div class="noel-sleigh-track" aria-hidden="true"><img class="noel-sleigh" src="images/noel-traineau.svg" alt="" /></div>
       </div>
       <div class="hero-content container">
         <p class="hero-eyebrow reveal">Lausanne, Suisse</p>
@@ -147,13 +146,26 @@
         var s=document.getElementById('offrir-noel');if(!s)return;
         if(!document.documentElement.classList.contains('noel-on'))return;
         s.hidden=false;
-        var c=document.querySelector('.noel-sparkles');if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var x=c.getContext('2d'),P=[],W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+        var c=document.querySelector('.noel-sparkles');
+        var eb=document.querySelector('.hero-eyebrow');if(eb)eb.textContent='Joyeuses fêtes · Lausanne';
+        if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        var x=c.getContext('2d'),P=[],T=[],W,H,dpr=Math.min(2,window.devicePixelRatio||1);
         function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
         rs();window.addEventListener('resize',rs);
         for(var i=0;i<42;i++)P.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,p:Math.random()*6.3,v:0.008+Math.random()*0.02});
-        (function f(t){x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var q=P[i];q.y+=q.v/60;if(q.y>1.05)q.y=-0.05;var tw=.5+.5*Math.sin(q.p+t/600),a=.25+.6*tw,X=q.x*W,Y=q.y*H;
-          var g=x.createRadialGradient(X,Y,0,X,Y,q.r*4);g.addColorStop(0,'rgba(255,240,205,'+a+')');g.addColorStop(1,'rgba(255,226,160,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,q.r*4,0,6.3);x.fill();}
+        var sl=new Image(),slOk=false;sl.onload=function(){slOk=true};sl.src='images/noel-traineau.svg';
+        var FLY=10000,GAP=15000,START=2500,last=0;
+        function glow(X,Y,r,a){var g=x.createRadialGradient(X,Y,0,X,Y,r*4);g.addColorStop(0,'rgba(255,242,210,'+a+')');g.addColorStop(1,'rgba(255,226,160,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,r*4,0,6.3);x.fill();}
+        function star(X,Y,s,a){x.save();x.globalAlpha=a;x.fillStyle='#fff4d6';x.beginPath();x.moveTo(X,Y-s);x.quadraticCurveTo(X,Y,X+s,Y);x.quadraticCurveTo(X,Y,X,Y+s);x.quadraticCurveTo(X,Y,X-s,Y);x.quadraticCurveTo(X,Y,X,Y-s);x.fill();x.restore();}
+        (function f(t){var dt=Math.min(50,t-last||16);last=t;x.clearRect(0,0,W,H);
+          for(var i=0;i<P.length;i++){var q=P[i];q.y+=q.v/60;if(q.y>1.05)q.y=-0.05;var tw=.5+.5*Math.sin(q.p+t/600);glow(q.x*W,q.y*H,q.r,.25+.6*tw);}
+          var ph=(t-START)%(FLY+GAP);
+          if(t>START&&ph<FLY&&slOk){var u=ph/FLY,w=Math.min(190,W*0.17),h=w*420/990;
+            var X=W+40-(W+w+80)*u, Y=H*(0.30-0.16*Math.sin(Math.PI*u))+6*Math.sin(t/260);
+            for(var k=0;k<3;k++)T.push({x:X+w*(0.86+Math.random()*0.1),y:Y+h*(0.78+Math.random()*0.14),vx:20+Math.random()*30,vy:8+Math.random()*24,l:0,L:1200+Math.random()*900,s:1+Math.random()*2.2,st:Math.random()<0.12});
+            x.save();x.globalAlpha=Math.min(1,u*8,(1-u)*8)*0.95;x.shadowColor='rgba(255,220,150,.8)';x.shadowBlur=14;x.drawImage(sl,X,Y,w,h);x.restore();}
+          for(var j=T.length-1;j>=0;j--){var p=T[j];p.l+=dt;if(p.l>p.L){T.splice(j,1);continue;}var a=1-p.l/p.L;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;
+            if(p.st)star(p.x,p.y,p.s*2.6,a);else glow(p.x,p.y,p.s*0.7,a*0.9);}
           requestAnimationFrame(f);})(0);
       })();
     </script>

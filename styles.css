@@ -1432,9 +1432,9 @@ html.noel-on .hero-content{padding-top:calc(var(--header-h) + 36px)}
 html.noel-on{scroll-padding-top:calc(var(--header-h) + 36px)}
 html.noel-on .noel-sparkles{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media (max-width:768px){html.noel-on .main-nav{top:calc(var(--header-h) + 36px)}html.noel-on .noel-bar{font-size:.62rem;letter-spacing:.12em;gap:.6rem}}
-html.noel-on .noel-sleigh-track{display:block;position:absolute;left:0;right:0;top:16%;height:120px;pointer-events:none;overflow:hidden}
-.noel-sleigh-track{display:none}
-html.noel-on .noel-sleigh{position:absolute;top:0;left:100%;width:230px;height:auto;opacity:0;filter:drop-shadow(0 0 10px rgba(255,220,150,.55));animation:noelFly 16s ease-in-out 1.5s infinite}
-@keyframes noelFly{0%{transform:translate(0,30px) rotate(4deg);opacity:0}4%{opacity:.95}25%{transform:translate(calc(-50vw - 115px),-10px) rotate(-2deg)}48%{transform:translate(calc(-100vw - 260px),20px) rotate(3deg);opacity:.95}50%,100%{transform:translate(calc(-100vw - 260px),20px);opacity:0}}
-@media (max-width:768px){html.noel-on .noel-sleigh{width:150px}html.noel-on .noel-sleigh-track{top:12%}}
-@media (prefers-reduced-motion:reduce){html.noel-on .noel-sleigh{display:none}}
+html.noel-on .noel-bar::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,226,160,.95) 0 1.6px,rgba(255,226,160,0) 3.2px) 0 0/26px 8px repeat-x;animation:noelTw 2.4s ease-in-out infinite alternate}
+html.noel-on .noel-bar::before{content:"";position:absolute;left:13px;right:0;bottom:-7px;height:8px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,240,205,.95) 0 1.6px,rgba(255,240,205,0) 3.2px) 0 0/26px 8px repeat-x;animation:noelTw 2.4s ease-in-out -1.2s infinite alternate}
+@keyframes noelTw{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.noel-on .noel-bar::before,html.noel-on .noel-bar::after{animation:none}}
