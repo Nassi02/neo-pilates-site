@@ -22,13 +22,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209b" />
+  <link rel="stylesheet" href="styles.css?v=20261209d" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <!-- bsport widget CDN loader -->
   <script id="insert-bsport-widget-cdn">!function(b,s,p){typeof window.BsportWidget==="undefined"&&!document.getElementById("bsport-widget-cdn")&&!function(){m=b.createElement(s),m.id="bsport-widget-cdn",m.src=p,b.getElementsByTagName("head")[0].appendChild(m)}()}(document,"script","https://cdn.bsport.io/scripts/widget.js")</script>
   <script id="bsport-widget-mount">function MountBsportWidget(config,repeat=1){if(repeat>50){return}if(!window.BsportWidget){return setTimeout(()=>{MountBsportWidget(config,repeat+1)},100*repeat||1)}BsportWidget.mount(config)}</script>
+  <script>
+    /* Noël 2026 : actif du 11 déc. 9h au 26 déc. 0h (heure suisse) ; ?noel=1 pour l'aperçu */
+    (function(){var n=Date.now(),a=Date.parse('2026-12-11T09:00:00+01:00'),b=Date.parse('2026-12-26T00:00:00+01:00');
+      if(window.NEO_NOEL_FORCE||/[?&]noel=1\b/.test(location.search)||(n>=a&&n<b))document.documentElement.classList.add('noel-on');})();
+  </script>
 </head>
 <body>
+  <div class="noel-bar" role="note"><span>Cartes cadeaux de Noël</span><a href="#offrir-noel">Offrir NEO&nbsp;→</a></div>
 
   <!-- ═══════════════════════════════════════════
        HEADER / NAVIGATION
@@ -89,6 +95,8 @@
           loading="eager"
         />
         <div class="hero-overlay"></div>
+        <canvas class="noel-sparkles" aria-hidden="true"></canvas>
+        <div class="noel-sleigh-track" aria-hidden="true"><img class="noel-sleigh" src="images/noel-traineau.svg" alt="" /></div>
       </div>
       <div class="hero-content container">
         <p class="hero-eyebrow reveal">Lausanne, Suisse</p>
@@ -137,9 +145,16 @@
     <script>
       (function(){
         var s=document.getElementById('offrir-noel');if(!s)return;
-        var now=Date.now(),from=Date.parse('2026-12-11T09:00:00+01:00'),to=Date.parse('2026-12-26T00:00:00+01:00');
-        var preview=/[?&]noel=1\b/.test(location.search);
-        if(preview||(now>=from&&now<to))s.hidden=false;
+        if(!document.documentElement.classList.contains('noel-on'))return;
+        s.hidden=false;
+        var c=document.querySelector('.noel-sparkles');if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        var x=c.getContext('2d'),P=[],W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+        function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+        rs();window.addEventListener('resize',rs);
+        for(var i=0;i<42;i++)P.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,p:Math.random()*6.3,v:0.008+Math.random()*0.02});
+        (function f(t){x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var q=P[i];q.y+=q.v/60;if(q.y>1.05)q.y=-0.05;var tw=.5+.5*Math.sin(q.p+t/600),a=.25+.6*tw,X=q.x*W,Y=q.y*H;
+          var g=x.createRadialGradient(X,Y,0,X,Y,q.r*4);g.addColorStop(0,'rgba(255,240,205,'+a+')');g.addColorStop(1,'rgba(255,226,160,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,q.r*4,0,6.3);x.fill();}
+          requestAnimationFrame(f);})(0);
       })();
     </script>
 
