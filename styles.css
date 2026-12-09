@@ -1218,6 +1218,19 @@ input, textarea, select { font: inherit; }
 .footer-bottom-links { display: flex; gap: 1rem; }
 .footer-bottom-links a { color: rgba(255,255,255,0.4); transition: color var(--transition); }
 .footer-bottom-links a:hover { color: var(--color-white); }
+.footer-credit {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: var(--fw-light);
+  letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.3);
+}
+.footer-credit a { color: rgba(255,255,255,0.55); transition: color var(--transition); }
+.footer-credit a:hover { color: var(--color-white); }
+.footer-credit span { margin: 0 0.35em; }
 
 /* ══════════════════════════════════════════════════
    BOUTIQUE — BANDEAU D'ENTRÉE (textile + boissons)
