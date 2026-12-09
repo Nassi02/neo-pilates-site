@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209g" />
+  <link rel="stylesheet" href="styles.css?v=20261209h" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <!-- bsport widget CDN loader -->
   <script id="insert-bsport-widget-cdn">!function(b,s,p){typeof window.BsportWidget==="undefined"&&!document.getElementById("bsport-widget-cdn")&&!function(){m=b.createElement(s),m.id="bsport-widget-cdn",m.src=p,b.getElementsByTagName("head")[0].appendChild(m)}()}(document,"script","https://cdn.bsport.io/scripts/widget.js")</script>
@@ -154,7 +154,7 @@
         rs();window.addEventListener('resize',rs);
         for(var i=0;i<42;i++)P.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,p:Math.random()*6.3,v:0.008+Math.random()*0.02});
         var sl=new Image(),slOk=false;sl.onload=function(){slOk=true};sl.src='images/noel-traineau.svg';
-        var FLY=7500,GAP=14000,START=500,last=0;
+        var FLY=8000,GAP=1500,START=500,last=0;
         function glow(X,Y,r,a){var g=x.createRadialGradient(X,Y,0,X,Y,r*4);g.addColorStop(0,'rgba(255,242,210,'+a+')');g.addColorStop(1,'rgba(255,226,160,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,r*4,0,6.3);x.fill();}
         function star(X,Y,s,a){x.save();x.globalAlpha=a;x.fillStyle='#fff4d6';x.beginPath();x.moveTo(X,Y-s);x.quadraticCurveTo(X,Y,X+s,Y);x.quadraticCurveTo(X,Y,X,Y+s);x.quadraticCurveTo(X,Y,X-s,Y);x.quadraticCurveTo(X,Y,X,Y-s);x.fill();x.restore();}
         (function f(t){var dt=Math.min(50,t-last||16);last=t;x.clearRect(0,0,W,H);
