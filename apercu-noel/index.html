@@ -17,7 +17,7 @@
   <script id="bsport-widget-mount">function MountBsportWidget(config,repeat=1){if(repeat>50){return}if(!window.BsportWidget){return setTimeout(()=>{MountBsportWidget(config,repeat+1)},100*repeat||1)}BsportWidget.mount(config)}</script>
   <script>
     /* Noël 2026 : actif du 11 déc. 9h au 26 déc. 0h (heure suisse) ; ?noel=1 pour l'aperçu */
-    (function(){var n=Date.now(),a=Date.parse('2026-12-09T00:00:00+01:00'),b=Date.parse('2026-12-26T00:00:00+01:00');
+    (function(){var n=Date.now(),a=Date.parse('2026-12-09T00:00:00+01:00'),b=Date.parse('2027-01-01T00:00:00+01:00');
       if(window.NEO_NOEL_FORCE||/[?&]noel=1\b/.test(location.search)||(n>=a&&n<b))document.documentElement.classList.add('noel-on');})();
   </script>
 </head>
@@ -124,8 +124,8 @@
             <li><span>5 séances</span><strong>215 CHF</strong></li>
             <li><span>Le montant de votre choix</span><strong>libre</strong></li>
           </ul>
-          <p class="noel-gift-note">Ajoutez un petit mot : la carte est envoyée par e-mail le jour et à l'heure de votre choix, ou à imprimer pour l'offrir en main propre.</p>
-          <p class="noel-gift-en">Give the gift of Pilates this Christmas: 3 or 5 classes, or any amount you like.</p>
+          <p class="noel-gift-note"><strong>Deux façons d'offrir :</strong> en version digitale, la carte est envoyée par e-mail à la personne de votre choix, le jour et à l'heure que vous choisissez. En version physique, indiquez votre propre adresse e-mail à l'achat : vous recevez un code et venez récupérer au studio une jolie carte avec son enveloppe, pour l'offrir en main propre.</p>
+          <p class="noel-gift-en">Give the gift of Pilates this Christmas: 3 or 5 classes, or any amount you like, by e-mail or as a physical card to collect at the studio.</p>
           <a href="https://backoffice.bsport.io/m/N%C3%A9o%20pilates%20reformer%20studio/5781/giftcard/?tabSelected=8&index=8" target="_blank" rel="noopener" class="btn btn--primary">Offrir une carte cadeau</a>
         </div>
       </div>
@@ -138,23 +138,14 @@
         var c=document.querySelector('.noel-sparkles');
         var eb=document.querySelector('.hero-eyebrow');if(eb)eb.textContent='Joyeuses fêtes · Lausanne';
         if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var x=c.getContext('2d'),P=[],T=[],W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+        var x=c.getContext('2d'),P=[],T=[],last=0,W,H,dpr=Math.min(2,window.devicePixelRatio||1);
         var TOP=0,EB=0;function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var hd=document.querySelector('.site-header');TOP=hd?Math.max(0,hd.getBoundingClientRect().bottom-c.getBoundingClientRect().top):0;var e=document.querySelector('.hero-eyebrow');EB=e?e.getBoundingClientRect().top-c.getBoundingClientRect().top:H*0.35;}
         rs();window.addEventListener('resize',rs);
         for(var i=0;i<42;i++)P.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,p:Math.random()*6.3,v:0.008+Math.random()*0.02});
-        var sl=new Image(),slOk=false;sl.onload=function(){slOk=true};sl.src='../images/noel-traineau.svg';
-        var FLY=8000,GAP=1500,START=500,last=0;
         function glow(X,Y,r,a){var g=x.createRadialGradient(X,Y,0,X,Y,r*4);g.addColorStop(0,'rgba(255,242,210,'+a+')');g.addColorStop(1,'rgba(255,226,160,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,r*4,0,6.3);x.fill();}
         function star(X,Y,s,a){x.save();x.globalAlpha=a;x.fillStyle='#fff4d6';x.beginPath();x.moveTo(X,Y-s);x.quadraticCurveTo(X,Y,X+s,Y);x.quadraticCurveTo(X,Y,X,Y+s);x.quadraticCurveTo(X,Y,X-s,Y);x.quadraticCurveTo(X,Y,X,Y-s);x.fill();x.restore();}
         (function f(t){var dt=Math.min(50,t-last||16);last=t;x.clearRect(0,0,W,H);
           for(var i=0;i<P.length;i++){var q=P[i];q.y+=q.v/60;if(q.y>1.05)q.y=-0.05;var tw=.5+.5*Math.sin(q.p+t/600);glow(q.x*W,q.y*H,q.r,.25+.6*tw);}
-          var ph=(t-START)%(FLY+GAP);
-          if(t>START&&ph<FLY&&slOk){var u=ph/FLY,zone=Math.max(60,EB-TOP-16),w=Math.max(110,Math.min(190,W*0.17)),h=Math.min(w*420/990,zone*0.75);w=h*990/420;
-            var R=Math.floor((t-START)/(FLY+GAP))%2===1;var X=R?(-w-40+(W+w+80)*u):(W+40-(W+w+80)*u), Y=TOP+8+(zone-h)*(0.85-0.7*Math.sin(Math.PI*u))+4*Math.sin(t/260);
-            for(var k=0;k<3;k++)T.push({x:X+w*(R?(0.04+Math.random()*0.1):(0.86+Math.random()*0.1)),y:Y+h*(0.78+Math.random()*0.14),vx:(R?-1:1)*(20+Math.random()*30),vy:8+Math.random()*24,l:0,L:1200+Math.random()*900,s:1+Math.random()*2.2,st:Math.random()<0.12});
-            x.save();x.globalAlpha=Math.min(1,u*8,(1-u)*8)*0.95;x.shadowColor='rgba(255,220,150,.8)';x.shadowBlur=14;if(R){x.translate(X+w,Y);x.scale(-1,1);x.drawImage(sl,0,0,w,h);}else x.drawImage(sl,X,Y,w,h);x.restore();}
-          for(var j=T.length-1;j>=0;j--){var p=T[j];p.l+=dt;if(p.l>p.L){T.splice(j,1);continue;}var a=1-p.l/p.L;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;
-            if(p.st)star(p.x,p.y,p.s*2.6,a);else glow(p.x,p.y,p.s*0.7,a*0.9);}
           requestAnimationFrame(f);})(0);
       })();
     </script>
