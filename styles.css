@@ -534,6 +534,9 @@ input, textarea, select { font: inherit; }
   background: var(--color-white);
   min-height: 400px;
 }
+.workshops-block { margin-top: var(--space-2xl); }
+.section-title--sm { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.bsport-widget-container--workshop { min-height: 240px; }
 .widget-loading {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;

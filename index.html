@@ -269,6 +269,36 @@
             </script>
           </div>
         </div>
+
+        <!-- Ateliers & événements : le widget calendrier bsport n'affiche que les cours collectifs,
+             les séances de type « Atelier » ont besoin du widget workshop -->
+        <div class="workshops-block" id="ateliers">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Ateliers</span>
+            <h3 class="section-title section-title--sm">
+              Ateliers &amp; événements
+              <span class="section-title--en">/ Workshops &amp; events</span>
+            </h3>
+          </div>
+          <div class="widget-wrapper reveal">
+            <div class="bsport-widget-container bsport-widget-container--workshop">
+              <div id="bsport-widget-workshop"></div>
+              <script>
+                MountBsportWidget({
+                  "parentElement": "bsport-widget-workshop",
+                  "companyId": 5781,
+                  "franchiseId": null,
+                  "dialogMode": 1,
+                  "widgetType": "workshop",
+                  "showFab": false,
+                  "fullScreenPopup": false,
+                  "styles": undefined,
+                  "config": { "workshop": {} }
+                });
+              </script>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
