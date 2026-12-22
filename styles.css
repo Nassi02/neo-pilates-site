@@ -1440,3 +1440,17 @@ html.noel-on .noel-bar::after{background-image:url("data:image/svg+xml,%3Csvg%20
 html.noel-on .noel-bar::before{display:none}
 @keyframes noelTw{from{opacity:.35}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){html.noel-on .noel-bar::before,html.noel-on .noel-bar::after{animation:none}}
+
+/* ══════════════════════════════════════════════════
+   CERTIFICATION & PARTENARIAT
+══════════════════════════════════════════════════ */
+.trust { padding-block: var(--space-xl); background: var(--color-white); border-top: 1px solid var(--color-border); }
+.trust-label { font-size: 0.68rem; font-weight: var(--fw-medium); letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent); text-align: center; margin-bottom: var(--space-lg); }
+.trust-list { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: center; gap: var(--space-xl); }
+.trust-item { text-align: center; }
+.trust-logo { display: flex; align-items: center; justify-content: center; height: 56px; margin-bottom: var(--space-sm); }
+.trust-logo img { width: auto; height: 44px; }
+.trust-title { font-size: 0.95rem; font-weight: var(--fw-medium); color: var(--color-text); margin-bottom: 0.35rem; }
+.trust-text { font-size: 0.84rem; font-weight: var(--fw-light); line-height: 1.6; color: var(--color-text-light); }
+.pricing-qualitop { margin-top: 0.75rem; font-size: 0.84rem; color: var(--color-accent); }
+@media (max-width: 640px) { .trust-list { grid-template-columns: minmax(0, 320px); gap: var(--space-lg); } }
